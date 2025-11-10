@@ -1,0 +1,8 @@
+**/result
+**/.vscode
+**/submit
+**/output
+**/images
+**/__pycache__/
+**/data
+*.pptx

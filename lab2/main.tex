@@ -1,0 +1,211 @@
+\documentclass[a4paper, 12pt]{article}
+
+% Required packages
+\usepackage{graphicx}    % Image support
+\usepackage{ctex}        % Chinese support
+\usepackage{amsmath}     % Math formulas
+\usepackage{amssymb}     % Math symbols
+\usepackage{mathtools}   % Enhanced math tools
+\usepackage{booktabs}    % Tables
+\usepackage{hyperref}    % Hyperlinks
+\usepackage{natbib}      % References
+\usepackage{geometry}    % Page setup
+\usepackage{fancyhdr}    % Header/footer
+\usepackage{subfig}      % Subfigures
+\usepackage{enumitem}    % List control
+
+% Page setup
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Stereo Vision-based Gesture Recognition Projection System}
+\lfoot{\thepage}
+
+% Force English headings for ToC, tables, and references
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\tablename}{Table}
+\renewcommand{\refname}{References}
+
+
+% Document info
+\title{
+    \includegraphics[width=0.8\textwidth]{Images/icon.png}\\[1cm]
+    \Huge Stereo Vision-based Gesture Recognition Projection System\\[0.5cm]
+    \Large Project for Intelligent Acquisition of Visual Information\\[0.5cm]
+    \Large College of Computer Science and Technology, Zhejiang University
+}
+\author{
+    \vspace{1cm}
+    \begin{tabular}{lr}
+        王\hspace{2em}阳 & \\[0.3cm]
+        颜\hspace{2em}磊 & \\[0.3cm]
+        陈\hspace{2em}锟 &
+    \end{tabular}
+}
+\date{October 5, 2025}
+
+\begin{document}
+
+% Cover
+\maketitle
+\thispagestyle{empty}
+
+% 目录
+\newpage
+\tableofcontents
+\newpage
+
+
+\section{Introduction}
+
+With the development of virtual reality and augmented reality technologies, traditional touch screen devices are limited by hardware cost and fixed size, making it difficult to meet flexible and natural interaction needs. As a representative application of spatial augmented reality, interactive projection systems are showing great potential in education, exhibitions, business, and other fields. Our project aims to use a projector and two Basler Dart USB3 industrial cameras to build a desktop-level interactive projection system supporting high-precision gesture interaction. By leveraging machine vision and deep learning, the system breaks through the physical limitations of traditional touch screens, enabling natural human-computer interaction without wearable devices, and provides a practical platform for the course "Intelligent Visual Information Acquisition."
+
+\section{Related Work}
+
+\subsection{Traditional Vision-based Interaction Systems}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Early Touch Systems}: For example, Microsoft Surface relies on physical touch screens or infrared technology, which cannot perceive depth and can only detect user interactions on a 2D plane\citep{surface2007}.
+    \item \textbf{SixthSense (2009)}: Achieves virtual-real fusion interaction through portable wearable devices, usually requiring users to wear special color markers to assist visual recognition\citep{mistry2009sixthsense}.
+    \item \textbf{Light Touch (2010)}: Uses miniature laser projection and infrared sensing to realize touch, turning ordinary surfaces into virtual touch screens. It is highly integrated but requires strict positioning and angle of the projection surface\citep{lighttouch2010}.
+\end{itemize}
+
+\subsection{Fingertip Detection Techniques}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Traditional Image Processing Methods}: Based on hand contour extraction, calculates the convex hull of the hand and identifies fingertips by analyzing convex defects between the hull and the contour\citep{shotton2011real}.
+    \item \textbf{Deep Learning Methods}: Uses convolutional neural network-based object detection models (such as YOLO, SSD, etc.), employing lightweight networks for fingertip detection, which can achieve better robustness and generalization in complex lighting and backgrounds\citep{redmon2016you, liu2016ssd}.
+\end{itemize}
+
+\subsection{Stereo Vision and 3D Localization}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Camera Calibration}: Determines the intrinsic parameters and distortion coefficients of each camera.
+    \item \textbf{Stereo Rectification}: Reprojects the image planes of the two cameras to be coplanar and row-aligned, simplifying the 2D matching problem to a 1D search.
+    \item \textbf{Stereo Matching}: Finds the corresponding point in the right image for each pixel in the left image and calculates the disparity.
+    \item \textbf{3D Reconstruction}: Calculates the 3D coordinates of points using triangulation based on disparity, camera baseline, and focal length.
+\end{itemize}
+
+\section{Our Approach}
+
+\subsection{Overall Objective}
+
+Within 4 weeks, build a \textbf{demonstrable and fully functional} desktop gesture recognition projection system prototype. The focus is on implementing core interaction features to provide an impressive demonstration system for the course presentation.
+
+\subsection{Technical Performance Goals}
+
+\subsubsection{Localization Accuracy and Real-time Performance}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{3D Localization Accuracy}: Fingertip spatial localization error ≤ 3cm (within a 60×80cm projection area)
+    \item \textbf{System Latency}: Total latency from gesture occurrence to projection response ≤ 150ms
+    \item \textbf{Processing Frame Rate}: Overall system frame rate ≥ 10fps
+    \item \textbf{Tracking Stability}: Able to stably track a single fingertip with a basically smooth trajectory
+\end{itemize}
+
+\subsubsection{Recognition Capability Goals}
+
+	extbf{Fingertip Detection}:
+\begin{itemize}[leftmargin=*]
+    \item Priority is given to stable single-finger tracking
+    \item Detection success rate ≥ 85\% under fixed lighting and background
+    \item Accepts traditional image processing methods (skin color segmentation + contour analysis)
+\end{itemize}
+
+	extbf{Gesture Recognition}:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Basic Gestures}:
+    \begin{itemize}
+        \item Tap (hover confirmation)
+        \item Drag (press and move)
+        \item Cursor movement (basic tracking)
+    \end{itemize}
+    \item \textbf{Extended Gestures}:
+    \begin{itemize}
+        \item Zoom (two-finger pinch)
+        \item Cancel (wave gesture)
+    \end{itemize}
+    \item Our goal is to achieve ≥ 80\% accuracy for basic gesture recognition
+\end{itemize}
+
+\subsubsection{System Stability Goals}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Environmental Requirements}: Stable operation under fixed lighting conditions
+    \item \textbf{Runtime}: Able to run continuously for more than 15 minutes for demonstration
+    \item \textbf{Resource Usage}: Able to run smoothly on a regular gaming laptop, no need for extreme optimization
+\end{itemize}
+
+\subsection{Algorithm Flow}
+
+\begin{enumerate}[leftmargin=*]
+    \item Image acquisition and synchronization
+    \item Image preprocessing (denoising, white balance, ROI extraction)
+    \item Hand detection and fingertip localization
+    \item Stereo matching and 3D reconstruction
+    \item Gesture recognition and event triggering
+    \item Projection content update and feedback
+\end{enumerate}
+
+\subsection{Key Technical Routes}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Hardware Selection and Calibration}: Use two Basler Dart USB3 industrial cameras, obtain intrinsic and extrinsic parameters using Zhang's calibration method\citep{zhang2000flexible}, and complete stereo rectification.
+    \item \textbf{Hand Detection and Fingertip Localization}: After preprocessing, use skin color segmentation and contour analysis for initial detection, and combine with deep learning models such as YOLOv5 to improve robustness in complex scenarios.
+    \item \textbf{3D Reconstruction and Spatial Mapping}: Based on stereo disparity calculation, use the SGBM algorithm to obtain the depth map\citep{hirschmuller2007stereo}, and combine with projection area mapping to estimate the real-time 3D coordinates of the fingertip.
+    \item \textbf{Gesture Recognition and Interaction Logic}: Based on temporal features and spatial trajectories, combine traditional rules and lightweight neural networks to recognize various gestures such as tap, drag, and zoom.
+    \item \textbf{Projection Content and Feedback}: Design an interactive projection interface that responds to user gestures in real time, providing a natural human-computer interaction experience.
+\end{itemize}
+
+\section{Implementation Plan}
+
+\subsection{Preparation Phase (10.1-10.8)}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Literature Review}: Read relevant literature in the field
+    \item \textbf{Topic Selection}: Determine the project direction based on literature
+    \item \textbf{Project Proposal}: Finalize project direction and implementation plan
+\end{itemize}
+
+\subsection{Core Development (10.8-10.31)}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Stereo Calibration and Rectification}: Write camera calibration and rectification code
+    \item \textbf{Fingertip Detection Algorithm}: Implement fingertip detection and 3D interaction point localization based on dual cameras
+    \item \textbf{Gesture Recognition Algorithm}: Implement and optimize gesture detection and classification models
+    \item \textbf{Interaction Content Design}: Design projection interface and interaction logic
+\end{itemize}
+
+\subsection{Integration and Testing (10.31-11.7)}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{System Integration}: Integrate all modules into a complete system
+    \item \textbf{Performance Optimization}: Reduce latency, improve recognition rate and stability
+    \item \textbf{Demo Preparation}: Prepare demo content and project documentation
+\end{itemize}
+
+\section{Milestones}
+
+\begin{table}[h]
+\centering
+\caption{Project Milestone Schedule}
+\begin{tabular}{|c|l|p{7cm}|}
+\hline
+\textbf{Phase} & \textbf{Timeline} & \textbf{Main Deliverables} \\
+\hline
+Preparation & 10.1-10.8 & Project proposal, technical research report \\
+\hline
+Core Development & 10.8-10.31 & Stereo calibration, fingertip detection, gesture recognition modules \\
+\hline
+Integration and Testing & 10.31-11.7 & Complete system, demo application, project documentation \\
+\hline
+Final Demo & 11.7 & Course presentation, technical report \\
+\hline
+\end{tabular}
+\end{table}
+
+% References
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
